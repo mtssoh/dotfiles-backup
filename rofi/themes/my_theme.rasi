@@ -1,0 +1,121 @@
+/**
+ * Author: Primetoxinz (modificado por ChatGPT)
+ * Tema azul
+ */
+* {
+    text-color:                  #e0f4ff;
+    background-color:            #1e252c;
+    lightbg:                     #25303a;
+    red:                         #4a90e2; /* reemplazo de rojo → azul */
+    orange:                      #5dade2; /* reemplazo de naranja → azul medio */
+    blue:                        #48b9c7;
+    pywal-color:                 #4db6f7; /* azul claro principal */
+    black-foreground:            #000000;
+
+    selected-normal-foreground:  @foreground;
+    normal-foreground:           @foreground;
+    alternate-normal-background: @background;
+    selected-urgent-foreground:  @foreground;
+    urgent-foreground:           @foreground;
+    alternate-urgent-background: @background;
+    active-foreground:           @foreground;
+    selected-active-foreground:  @foreground;
+    alternate-normal-foreground: @foreground;
+    alternate-active-background: @blue;
+    bordercolor:                 @foreground;
+    normal-background:           @background;
+    selected-normal-background:  @blue;
+    separatorcolor:              @blue;
+    spacing:                     3;
+    urgent-background:           @red;
+    alternate-urgent-foreground: @foreground;
+    selected-urgent-background:  @red;
+    alternate-active-foreground: @foreground;
+    selected-active-background:  @blue;
+    active-background:           @blue;
+}
+window {
+    border:     0;
+    background-color: @background;
+    border-color: @blue;
+    border-radius: 14px;
+    padding:    5;
+    text-color: @blue;
+    transparency: "real";
+}
+mainbox {
+    border:  0;
+    padding: 0;
+    background-color: #00000000;
+    children: [ inputbar, listview ];
+    spacing:  1%;
+    padding:  1% 1% 1% 1%;
+}
+message {
+    border:     1px dash 0px 0px ;
+    text-color: @pywal-color;
+    padding:    2px 0px 0px ;
+}
+textbox {
+    text-color: @foreground;
+}
+
+prompt {
+    enabled: true;
+    background-color: @pywal-color;
+    text-color: @black-foreground;
+    padding: 0.25% 0.75% 0.25% 0.75%;
+    border-radius: 4px;
+    font: "Jet Brains Mono Regular 14";
+}
+
+inputbar {
+    children: [ prompt,textbox-prompt-colon,entry,case-indicator ];
+    spacing: 0;
+    border: 0px ;
+    text-color: @blue;
+}
+textbox-prompt-colon {
+    expand: false;
+    str: " ::";
+    margin: 0px 0.3em 0em 0em ;
+    text-color: @normal-foreground;
+}
+listview {
+    fixed-height: 0;
+    border: 2px 0px 0px ;
+    padding: 2px 0px 0px ;
+    text-color: @pywal-color;
+    columns: 2;
+    lines: 10;
+    spacing: 1%; /* valor original, vertical compacto */
+}
+
+element {
+    border: 0;
+    background-color: #00000000;
+    text-color: #e0f4ff;
+}
+
+element-icon {
+    size: 32px;
+    text-color: inherit;
+    margin: 0px 8px 0px 0px; /* solo separación horizontal */
+}
+element-text {
+    text-color: inherit;
+    background-color: #00000000;
+    padding: 6px 0px 0px 0px;
+}
+
+
+element selected {
+    background-color: #25303a;
+    text-color: @pywal-color;
+    border-radius: 4px;
+}
+
+button normal {
+    text-color: @blue;
+}
+
