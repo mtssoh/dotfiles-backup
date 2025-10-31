@@ -49,7 +49,7 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec kitty
+bindsym $mod+Return exec wezterm
 
 # kill focused window
 bindsym $mod+Shift+q kill
@@ -191,8 +191,6 @@ bindsym $mod+r mode "resize"
 #	output DisplayPort-1
 #}
 
-#Daemon para mejorar visibilidad (aparentemente)
-exec --no-startup-id xfsettingsd
 
 #Barra
 exec_always --no-startup-id ~/.config/polybar/polybar.sh
@@ -200,23 +198,29 @@ exec_always --no-startup-id ~/.config/polybar/polybar.sh
 
 #Monitores
 # Monitores
-exec --no-startup-id xrandr --output DisplayPort-1 --mode 1920x1080 --rate 144 --primary
-exec --no-startup-id xrandr --output HDMI-A-0 --mode 1920x1080 --rate 74.97 --left-of DisplayPort-1
+exec --no-startup-id xrandr --output DisplayPort-1 --mode 1920x1080 --rate 144 --primary --output HDMI-A-0 --mode 1920x1080 --rate 74.97 --left-of DisplayPort-1
 
 #Para tele 4k
 #exec xrandr  --output DisplayPort-1 --primary --output HDMI-A-0 --mode 3840x2160 --rate 60 --left-of DisplayPort-1
 
 #Fondo de pantalla
-exec_always --no-startup-id feh --bg-scale /usr/share/wallpapers/GradientGlowBlue/contents/images/1920x1080.png
-
-#Compositor
+exec_always --no-startup-id feh --bg-fill ~/Imagenes/Wallpapers/some-void-wallpapers-i-made-for-my-rice-v0-ga0d9s94ag3d1.png
+#Compositori
 exec_always --no-startup-id picom --config ~/.config/picom/picom.conf
 
 #Rofi
 bindsym $mod+d exec rofi -show drun
 
+
 #Setting ventana
-for_window [class=".*"] border pixel 0
+client.focused          #5a9c8c #5a9c8c #2a2a2a #5a9c8c #5a9c8c
+client.focused_inactive #606060 #606060 #f0f0f0 #404040 #606060
+client.unfocused        #404040 #2a2a2a #b0b0b0 #333333 #2a2a2a
+client.urgent           #cc7a7a #cc7a7a #2a2a2a #cc7a7a #cc7a7a
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders none
+
 gaps inner 10
 gaps outer 5
 
